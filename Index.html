@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BrewRate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            ☕ BrewRate
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#">Home</a>
+            <a href="#">Trending</a>
+            <a href="#">Leaderboard</a>
+
+            {% if session.get('user') %}
+
+                <a href="/logout">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="/login">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <button onclick="toggleDarkMode()"
+                class="dark-btn">
+
+            🌙
+
+        </button>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Discover Amazing
+                <span>Coffee</span>
+            </h1>
+
+            <p>
+                Vote your favorite coffee
+                and explore premium flavors.
+            </p>
+
+            <button class="hero-btn">
+                Explore Now
+            </button>
+
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1000&auto=format&fit=crop">
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input type="text"
+               id="searchInput"
+               placeholder="Search Coffee...">
+
+    </div>
+
+    <!-- TITLE -->
+
+    <h1 class="section-title">
+
+        Trending <span>Coffees</span>
+
+    </h1>
+
+    <!-- COFFEE CARDS -->
+
+    <div class="coffee-container">
+
+        {% for coffee in coffees %}
+
+        <div class="coffee-card">
+
+            <img src="{{ coffee.image }}">
+
+            <div class="coffee-content">
+
+                <h2>
+                    {{ coffee.name }}
+                </h2>
+
+                <p>
+                    {{ coffee.description }}
+                </p>
+
+                <div class="rating">
+
+                    ⭐ {{ coffee.rating }}
+
+                </div>
+
+                <div class="votes">
+
+                    👍 Votes:
+
+                    <span id="votes-{{ coffee.id }}">
+
+                        {{ coffee.votes }}
+
+                    </span>
+
+                </div>
+
+                <button class="vote-btn"
+                        onclick="voteCoffee({{ coffee.id }})">
+
+                    Vote Now
+
+                </button>
+
+                <!-- COMMENT SECTION -->
+
+                <form action="/comment/{{ coffee.id }}"
+                      method="POST">
+
+                    <input type="text"
+                           name="username"
+                           placeholder="Your Name"
+                           required>
+
+                    <textarea name="comment"
+                              placeholder="Write Review..."
+                              required></textarea>
+
+                    <button class="comment-btn"
+                            type="submit">
+
+                        Post Review
+
+                    </button>
+
+                </form>
+
+                <!-- COMMENTS -->
+
+                <div class="comment-list">
+
+                    {% for c in comments %}
+
+                        {% if c.coffee_id == coffee.id %}
+
+                            <div class="comment">
+
+                                <strong>
+
+                                    {{ c.username }}
+
+                                </strong>
+
+                                <p>
+
+                                    {{ c.comment }}
+
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- LEADERBOARD -->
+
+    <h1 class="section-title">
+
+        🏆 Leaderboard
+
+    </h1>
+
+    <div class="stats">
+
+        <div class="stat-box">
+
+            <h1>🥇 Latte</h1>
+
+            <p>Top Rated Coffee</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h1>🔥 Espresso</h1>
+
+            <p>Trending Coffee</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h1 id="totalVotes">
+
+                {{ total_votes }}
+
+            </h1>
+
+            <p>Total Votes</p>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 BrewRate |
+        Advanced Coffee Rating App
+
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+
+</body>
+
+</html>
